@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا السحري ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --accent: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.12);
+            --text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #2c0202 0%, #000 100%);
+            overflow: hidden; color: white;
+        }
+
+        /* محرك الخلفية (Particles) */
+        #particles-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        .particle {
+            position: absolute; top: -50px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* نظام الصفحات */
+        .page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column; align-items: center;
+            justify-content: center; z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        /* شاشة الدخول */
+        #login-page { display: flex; z-index: 20; background: transparent; }
+        
+        .card {
+            background: var(--glass); padding: 40px; border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1); text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 85%; max-width: 320px;
+        }
+
+        input {
+            background: rgba(255,255,255,0.1); border: 2px solid var(--accent);
+            border-radius: 50px; padding: 12px; color: white;
+            font-size: 20px; text-align: center; outline: none; margin: 20px 0; width: 80%;
+        }
+
+        /* القائمة الرئيسية */
+        .nav-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;
+        }
+
+        .menu-btn {
+            width: 120px; height: 120px; background: var(--glass);
+            border-radius: 25px; border: 1px solid rgba(255,255,255,0.1);
+            color: white; cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s; position: relative;
+        }
+
+        .menu-btn:hover { background: var(--accent); transform: scale(1.05); }
+        .menu-btn i { font-size: 30px; }
+
+        .back-btn {
+            position: absolute; top: 30px; left: 30px;
+            background: var(--accent); border: none; color: white;
+            padding: 8px 18px; border-radius: 50px; cursor: pointer;
+            font-weight: bold; z-index: 100;
+        }
+
+        /* تأثير القبلة */
+        #kiss-overlay {
+            display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+            z-index: 1000; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.9);
+        }
+        .big-kiss { font-size: 10px; opacity: 0; }
+        .kiss-anim { animation: kissBlast 1.5s forwards; }
+
+        @keyframes kissBlast {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(120); opacity: 0; }
+        }
+
+        .typewriter-text {
+            font-size: 24px; color: var(--accent); text-shadow: var(--text-shadow);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-container"></div>
+
+    <div id="login-page" class="page">
+        <div class="card animate__animated animate__fadeIn">
+            <i class="fas fa-heart-circle-bolt animate__animated animate__pulse animate__infinite" style="font-size: 60px; color: var(--accent);"></i>
+            <h2 style="margin-top:20px;">كلمة السر ❤️</h2>
+              <h2 style="margin-top:20px;">محمد ❤️ اسراء </h2>
+            
+            <input type="password" id="pass" placeholder="***">
+            <br>
+            <button class="menu-btn" style="width:100px; height:50px; border-radius:50px; margin:auto;" onclick="checkAccess()">دخول</button>
+        </div>
+    </div>
+
+    <div id="message-page" class="page">
+        <div class="card" style="width: 80%; border:none; background:none; box-shadow:none;">
+            <div id="typing-text" class="typewriter-text"></div>
+            <button id="entry-btn" class="menu-btn" style="display:none; width:150px; height:50px; border-radius:50px; margin:30px auto;" onclick="goToMain()">فتح القائمة ❤️</button>
+        </div>
+    </div>
+
+    <div id="main-page" class="page">
+        <div class="animate__animated animate__fadeIn">
+            <h1 style="text-shadow: var(--text-shadow); text-align: center;">عالمنا الخاص ❤️</h1>
+            <div class="nav-grid">
+                <div class="menu-btn" onclick="openPage('love-letter')">
+                    <i class="fas fa-envelope"></i>
+                    <span>رسالتي</span>
+                </div>
+                <div class="menu-btn" onclick="openPage('music-page')">
+                    <i class="fas fa-music"></i>
+                    <span>الهضبة</span>
+                </div>
+                <div class="menu-btn" onclick="startKiss()">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>المفاجأة</span>
+                </div>
+                <div class="menu-btn" onclick="location.reload()">
+                    <i class="fas fa-power-off"></i>
+                    <span>خروج</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="love-letter" class="page">
+        <button class="back-btn" onclick="goToMain()">رجوع</button>
+        <div class="card animate__animated animate__zoomIn">
+            <i class="fas fa-quote-right" style="color:var(--accent); font-size:30px;"></i>
+            <h3>إلى أغلى إنسانة</h3>
+            <p>"يا قلبي 💖، بصراحة أنا مش محتاج حد غيرك خالص 😘 كل يوم بفتكر وجودك بحس إن الدنيا أحلى 💕، حتى لما نتكلم عادي أو نمزح، كل ده بيخليني مبتسم طول اليوم 😄💓. عايزك تعرفي إنك مميزة جدًا بالنسبة لي، وإن أي حاجة بسيطة منك تفرق معايا جامد 💖. حقيقي، مهما حصل، قلبي معاك دايمًا ❤️✨، وأتمنى دايمًا نكون جنب بعض ونضحك سوا ونعيش أحلى لحظات 😘💞💖."</p>
+            <p>
+                "يا أغلى حاجة عندي 💖✨، عارف إن الكلام ساعات مش يوصف اللي جوا قلبي، بس لازم تعرفي إنك أكتر واحدة بتهمني في الدنيا 😘💞. كل حاجة بسيطة منك بتخليني فرحان طول اليوم 😄💓، وابتسامتك قادرة تغيّر أي يوم تعبان ❤️. أنا بحس إني محظوظ جدًا إني أعرفك، وإن كل لحظة معاكي ليها طعم مختلف 💖🌸. عايزك تعرفي إن مهما حصل، قلبي معاك دايمًا ❤️، ومهما نضحك أو نهزر، الحب ده ثابت بينا 💕✨. وكل مرة بفكر فيكي، بحس إن الدنيا مليانة نور وفرحة 😘💖💞."
+            </p>
+        </div>
+    </div>
+
+    <div id="music-page" class="page">
+        <button class="back-btn" onclick="goToMain()">رجوع</button>
+        <div class="card animate__animated animate__slideInUp">
+            <i class="fas fa-compact-disc fa-spin" style="font-size: 50px; color:var(--accent);"></i>
+            <h3>صوت الهضبة</h3>
+            <p>يا أنا يا لأ</p>
+            <audio controls style="width: 100%;">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+            <p>تملي معاك</p>
+            <audio controls style="width: 100%;">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div id="kiss-overlay">
+        <div id="k-emoji" class="big-kiss">💋</div>
+    </div>
+
+    <script>
+        // 1. نظام جزيئات الخلفية (قلوب، زهور، فقاقيع)
+        const container = document.getElementById('particles-container');
+        const particlesTypes = [
+            { icon: 'fas fa-heart', color: '#ff4d6d' }, // قلب
+            { icon: 'fas fa-seedling', color: '#ffb7c5' }, // زهرة
+            { icon: 'bubble', color: 'rgba(255,255,255,0.4)' } // فقاعة
+        ];
+
+        function createParticle() {
+            const p = document.createElement('div');
+            const type = particlesTypes[Math.floor(Math.random() * particlesTypes.length)];
+            p.className = 'particle';
+            
+            if(type.icon === 'bubble') {
+                p.style.width = '12px';
+                p.style.height = '12px';
+                p.style.borderRadius = '50%';
+                p.style.border = '1px solid white';
+                p.style.background = type.color;
+            } else {
+                p.innerHTML = `<i class="${type.icon}"></i>`;
+                p.style.color = type.color;
+                p.style.fontSize = Math.random() * 15 + 10 + 'px';
+            }
+
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            p.style.opacity = Math.random() * 0.8 + 0.2;
+            
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 10000);
+        }
+        setInterval(createParticle, 300);
+
+        // 2. التحكم في الدخول
+        function checkAccess() {
+            const pass = document.getElementById('pass').value;
+            if(pass === "333") {
+                showPage('message-page');
+                typeWriter("لقد تم فتح قلبك بنجاح... جاري تحميل مشاعر الحب... أحبكِ للأبد ❤️");
+            } else {
+                alert("الباسوورد خطأ يا روحي!");
+            }
+        }
+
+        // 3. تأثير الكتابة التلقائية
+        function typeWriter(text) {
+            let i = 0;
+            const target = document.getElementById('typing-text');
+            target.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 80);
+                } else {
+                    document.getElementById('entry-btn').style.display = 'flex';
+                }
+            }
+            type();
+        }
+
+        // 4. نظام التنقل بين الصفحات
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            const target = document.getElementById(id);
+            target.style.display = 'flex';
+        }
+
+        function openPage(id) { showPage(id); }
+        function goToMain() { showPage('main-page'); }
+
+        // 5. تأثير القبلة
+        function startKiss() {
+            const overlay = document.getElementById('kiss-overlay');
+            const kiss = document.getElementById('k-emoji');
+            overlay.style.display = 'flex';
+            kiss.classList.add('kiss-anim');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                kiss.classList.remove('kiss-anim');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
